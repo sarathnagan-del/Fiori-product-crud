@@ -1,0 +1,177 @@
+<mvc:View
+    controllerName="com.sap.product.crud.controller.ProductList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <App id="app">
+        <pages>
+            <Page
+                id="productListPage"
+                title="{i18n>appTitle}"
+                showNavButton="false">
+                <headerContent>
+                    <Button
+                        id="addProductBtn"
+                        icon="sap-icon://add"
+                        text="{i18n>btnAddProduct}"
+                        press="onAddProduct"
+                        type="Emphasized"/>
+                </headerContent>
+                <content>
+                    <VBox class="sapUiSmallMargin">
+                        <Toolbar>
+                            <SearchField
+                                id="searchField"
+                                width="40%"
+                                placeholder="{i18n>searchPlaceholder}"
+                                search="onSearch"/>
+                            <ToolbarSpacer/>
+                            <Label text="{i18n>lblFilterCategory}" class="sapUiTinyMarginEnd"/>
+                            <Select
+                                id="categoryFilter"
+                                width="12em"
+                                change="onCategoryFilterChange">
+                                <items>
+                                    <core:Item key="" text="{i18n>filterAll}"/>
+                                    <core:Item key="Electronics" text="Electronics"/>
+                                    <core:Item key="Accessories" text="Accessories"/>
+                                    <core:Item key="Furniture" text="Furniture"/>
+                                    <core:Item key="Software" text="Software"/>
+                                    <core:Item key="Office Supplies" text="Office Supplies"/>
+                                </items>
+                            </Select>
+                            <Label text="{i18n>lblFilterStatus}" class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+                            <Select
+                                id="statusFilter"
+                                width="12em"
+                                change="onStatusFilterChange">
+                                <items>
+                                    <core:Item key="" text="{i18n>filterAll}"/>
+                                    <core:Item key="Available" text="Available"/>
+                                    <core:Item key="Out of Stock" text="Out of Stock"/>
+                                    <core:Item key="Discontinued" text="Discontinued"/>
+                                </items>
+                            </Select>
+                        </Toolbar>
+                        <Table
+                            id="productTable"
+                            items="{
+                                path: 'products>/products',
+                                sorter: {
+                                    path: 'productName'
+                                }
+                            }"
+                            mode="SingleSelectMaster"
+                            selectionChange="onSelectionChange"
+                            class="sapUiResponsiveMargin"
+                            width="auto">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="{i18n>tableTitle}" level="H2"/>
+                                    <ToolbarSpacer/>
+                                    <Button
+                                        id="sortBtn"
+                                        icon="sap-icon://sort"
+                                        text="{i18n>btnSort}"
+                                        press="onOpenSortDialog"
+                                        type="Transparent"/>
+                                    <Button
+                                        id="filterBtn"
+                                        icon="sap-icon://filter"
+                                        text="{i18n>btnFilter}"
+                                        press="onOpenFilterDialog"
+                                        type="Transparent"/>
+                                    <Text text="{i18n>totalProducts}: {= ${products>/products}.length }"/>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column
+                                    id="productIdColumn"
+                                    width="12em"
+                                    demandPopin="true"
+                                    minScreenWidth="Tablet">
+                                    <Text text="{i18n>colProductId}"/>
+                                </Column>
+                                <Column
+                                    id="productNameColumn"
+                                    width="15em"
+                                    demandPopin="false">
+                                    <Text text="{i18n>colProductName}"/>
+                                </Column>
+                                <Column
+                                    id="categoryColumn"
+                                    width="12em"
+                                    demandPopin="true"
+                                    minScreenWidth="Tablet">
+                                    <Text text="{i18n>colCategory}"/>
+                                </Column>
+                                <Column
+                                    id="priceColumn"
+                                    width="10em"
+                                    hAlign="End"
+                                    demandPopin="true"
+                                    minScreenWidth="Desktop">
+                                    <Text text="{i18n>colPrice}"/>
+                                </Column>
+                                <Column
+                                    id="quantityColumn"
+                                    width="8em"
+                                    hAlign="End"
+                                    demandPopin="true"
+                                    minScreenWidth="Desktop">
+                                    <Text text="{i18n>colQuantity}"/>
+                                </Column>
+                                <Column
+                                    id="statusColumn"
+                                    width="10em"
+                                    demandPopin="true"
+                                    minScreenWidth="Tablet">
+                                    <Text text="{i18n>colStatus}"/>
+                                </Column>
+                                <Column
+                                    width="10em"
+                                    hAlign="Center"
+                                    demandPopin="false">
+                                    <Text text="{i18n>colActions}"/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Active" press="onProductPress">
+                                    <cells>
+                                        <Text text="{products>productId}"/>
+                                        <ObjectIdentifier
+                                            title="{products>productName}"
+                                            text="{products>supplier}"/>
+                                        <Text text="{products>category}"/>
+                                        <ObjectNumber
+                                            number="{products>price}"
+                                            unit="{products>currency}"/>
+                                        <ObjectNumber
+                                            number="{products>quantity}"
+                                            state="{= ${products>quantity} === 0 ? 'Error' : ${products>quantity} &lt; 30 ? 'Warning' : 'Success' }"/>
+                                        <ObjectStatus
+                                            text="{products>status}"
+                                            state="{= ${products>status} === 'Available' ? 'Success' : 'Error' }"/>
+                                        <HBox>
+                                            <Button
+                                                icon="sap-icon://edit"
+                                                type="Transparent"
+                                                press="onEditProduct"
+                                                tooltip="{i18n>btnEdit}"/>
+                                            <Button
+                                                icon="sap-icon://delete"
+                                                type="Transparent"
+                                                press="onDeleteProduct"
+                                                tooltip="{i18n>btnDelete}"/>
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

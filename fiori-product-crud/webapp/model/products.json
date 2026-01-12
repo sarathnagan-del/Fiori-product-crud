@@ -1,0 +1,100 @@
+{
+  "products": [
+    {
+      "productId": "P001",
+      "productName": "Laptop Pro 15",
+      "category": "Electronics",
+      "price": 1299.99,
+      "currency": "USD",
+      "quantity": 45,
+      "supplier": "Tech Solutions Inc.",
+      "description": "High-performance laptop with 15-inch display, 16GB RAM, 512GB SSD",
+      "status": "Available",
+      "lastModified": "2026-01-10T10:30:00"
+    },
+    {
+      "productId": "P002",
+      "productName": "Wireless Mouse",
+      "category": "Accessories",
+      "price": 29.99,
+      "currency": "USD",
+      "quantity": 150,
+      "supplier": "Peripheral Distributors",
+      "description": "Ergonomic wireless mouse with 2.4GHz connectivity",
+      "status": "Available",
+      "lastModified": "2026-01-08T14:20:00"
+    },
+    {
+      "productId": "P003",
+      "productName": "Office Chair Premium",
+      "category": "Furniture",
+      "price": 449.99,
+      "currency": "USD",
+      "quantity": 28,
+      "supplier": "Office Comfort Ltd.",
+      "description": "Ergonomic office chair with lumbar support and adjustable height",
+      "status": "Available",
+      "lastModified": "2026-01-09T09:15:00"
+    },
+    {
+      "productId": "P004",
+      "productName": "USB-C Hub",
+      "category": "Accessories",
+      "price": 59.99,
+      "currency": "USD",
+      "quantity": 0,
+      "supplier": "Tech Solutions Inc.",
+      "description": "7-in-1 USB-C hub with HDMI, USB 3.0, and SD card reader",
+      "status": "Out of Stock",
+      "lastModified": "2026-01-07T16:45:00"
+    },
+    {
+      "productId": "P005",
+      "productName": "Monitor 27 4K",
+      "category": "Electronics",
+      "price": 549.99,
+      "currency": "USD",
+      "quantity": 22,
+      "supplier": "Display Masters",
+      "description": "27-inch 4K UHD monitor with IPS panel and HDR support",
+      "status": "Available",
+      "lastModified": "2026-01-11T11:00:00"
+    },
+    {
+      "productId": "P006",
+      "productName": "Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 89.99,
+      "currency": "USD",
+      "quantity": 67,
+      "supplier": "Peripheral Distributors",
+      "description": "RGB mechanical keyboard with blue switches",
+      "status": "Available",
+      "lastModified": "2026-01-06T13:30:00"
+    },
+    {
+      "productId": "P007",
+      "productName": "Desk Lamp LED",
+      "category": "Furniture",
+      "price": 39.99,
+      "currency": "USD",
+      "quantity": 88,
+      "supplier": "Office Comfort Ltd.",
+      "description": "Adjustable LED desk lamp with touch controls and USB charging",
+      "status": "Available",
+      "lastModified": "2026-01-10T15:20:00"
+    },
+    {
+      "productId": "P008",
+      "productName": "Webcam HD Pro",
+      "category": "Electronics",
+      "price": 79.99,
+      "currency": "USD",
+      "quantity": 34,
+      "supplier": "Tech Solutions Inc.",
+      "description": "1080p HD webcam with auto-focus and built-in microphone",
+      "status": "Available",
+      "lastModified": "2026-01-12T08:45:00"
+    }
+  ]
+}

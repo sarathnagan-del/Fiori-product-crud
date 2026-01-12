@@ -1,0 +1,129 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="productDialog"
+        title="{dialog>/title}"
+        contentWidth="600px"
+        contentHeight="600px">
+        <content>
+            <f:SimpleForm
+                id="productForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false">
+                <f:content>
+                    <Label text="{i18n>colProductId}" required="true"/>
+                    <Input
+                        id="productIdInput"
+                        value="{dialog>/productId}"
+                        enabled="{= !${dialog>/isEdit} }"
+                        placeholder="{i18n>phProductId}"
+                        required="true"/>
+                    
+                    <Label text="{i18n>colProductName}" required="true"/>
+                    <Input
+                        id="productNameInput"
+                        value="{dialog>/productName}"
+                        placeholder="{i18n>phProductName}"
+                        required="true"/>
+                    
+                    <Label text="{i18n>colCategory}" required="true"/>
+                    <Select
+                        id="categorySelect"
+                        selectedKey="{dialog>/category}"
+                        required="true">
+                        <items>
+                            <core:Item key="Electronics" text="Electronics"/>
+                            <core:Item key="Accessories" text="Accessories"/>
+                            <core:Item key="Furniture" text="Furniture"/>
+                            <core:Item key="Software" text="Software"/>
+                            <core:Item key="Office Supplies" text="Office Supplies"/>
+                        </items>
+                    </Select>
+                    
+                    <Label text="{i18n>lblSupplier}" required="true"/>
+                    <Input
+                        id="supplierInput"
+                        value="{dialog>/supplier}"
+                        placeholder="{i18n>phSupplier}"
+                        required="true"/>
+                    
+                    <Label text="{i18n>colPrice}" required="true"/>
+                    <Input
+                        id="priceInput"
+                        value="{dialog>/price}"
+                        type="Number"
+                        placeholder="{i18n>phPrice}"
+                        required="true"/>
+                    
+                    <Label text="{i18n>lblCurrency}" required="true"/>
+                    <Select
+                        id="currencySelect"
+                        selectedKey="{dialog>/currency}"
+                        required="true">
+                        <items>
+                            <core:Item key="USD" text="USD"/>
+                            <core:Item key="EUR" text="EUR"/>
+                            <core:Item key="GBP" text="GBP"/>
+                        </items>
+                    </Select>
+                    
+                    <Label text="{i18n>colQuantity}" required="true"/>
+                    <StepInput
+                        id="quantityInput"
+                        value="{dialog>/quantity}"
+                        min="0"
+                        max="9999"
+                        step="1"
+                        required="true"/>
+                    
+                    <Label text="{i18n>colStatus}" required="true"/>
+                    <Select
+                        id="statusSelect"
+                        selectedKey="{dialog>/status}"
+                        required="true">
+                        <items>
+                            <core:Item key="Available" text="Available"/>
+                            <core:Item key="Out of Stock" text="Out of Stock"/>
+                            <core:Item key="Discontinued" text="Discontinued"/>
+                        </items>
+                    </Select>
+                    
+                    <Label text="{i18n>lblDescription}"/>
+                    <TextArea
+                        id="descriptionInput"
+                        value="{dialog>/description}"
+                        rows="4"
+                        placeholder="{i18n>phDescription}"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button
+                id="saveBtn"
+                text="{i18n>btnSave}"
+                press="onSaveProduct"
+                type="Emphasized"/>
+        </beginButton>
+        <endButton>
+            <Button
+                id="cancelBtn"
+                text="{i18n>btnCancel}"
+                press="onCancelDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

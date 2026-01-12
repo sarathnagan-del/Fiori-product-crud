@@ -1,0 +1,56 @@
+/* Global Styles */
+.sapUiBody {
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+}
+
+/* Custom styling for product app */
+.productDetailPage {
+    background-color: #f5f5f5;
+}
+
+/* Responsive margins */
+.sapUiSmallMargin {
+    margin: 1rem;
+}
+
+.sapUiResponsiveMargin {
+    margin: 1rem;
+}
+
+/* Table customization */
+.sapMListTbl {
+    border: 1px solid #e5e5e5;
+}
+
+/* Dialog styling */
+.sapMDialog {
+    max-width: 90%;
+}
+
+/* Form layout improvements */
+.sapUiForm {
+    background-color: transparent;
+}
+
+/* Status colors */
+.sapMObjStatusSuccess {
+    color: #107e3e;
+}
+
+.sapMObjStatusError {
+    color: #bb0000;
+}
+
+.sapMObjStatusWarning {
+    color: #e9730c;
+}
+
+/* Button spacing */
+.sapMBtn {
+    margin: 0.25rem;
+}
+
+/* Compact mode adjustments */
+.sapUiSizeCompact .sapMListTbl tbody > tr {
+    height: 2rem;
+}
